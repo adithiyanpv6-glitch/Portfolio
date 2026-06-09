@@ -39,7 +39,7 @@ export default function App() {
       <Loader onComplete={() => setIsLoading(false)} />
 
       {!isLoading && (
-        <div className="relative min-h-screen w-full select-none text-slate-200">
+        <div className="relative min-h-screen w-full select-none text-slate-800">
           
           {/* Awwwards Custom cursor (Hidden on mobile and tablets) */}
           <div 

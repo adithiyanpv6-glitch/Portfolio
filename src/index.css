@@ -1,20 +1,29 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto:wght@300;400;500;700&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-heading: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-roboto: 'Roboto', sans-serif;
+  --font-proxima: 'Proxima Nova', 'Montserrat', sans-serif;
   
-  --color-dark-bg: #030303;
-  --color-dark-surface: #0e0e12;
-  --color-dark-border: rgba(255, 255, 255, 0.07);
-  --color-accent-cyan: #00D4FF;
-  --color-accent-purple: #6C63FF;
-  --color-accent-blue: #3B82F6;
+  --color-dark-bg: #ffffff;
+  --color-dark-surface: #f8fafc;
+  --color-dark-border: rgba(0, 0, 0, 0.05);
+  
+  /* Lavender accent colors */
+  --color-accent-lavender: #E6E6FA;
+  --color-accent-lavender-dark: #D8BFD8;
+  --color-accent-lavender-text: #6B46C1;
+  --color-accent-cyan: #b19cd9; /* Remapped */
+  --color-accent-purple: #D8BFD8; /* Remapped */
   
   --animate-float: float 6s ease-in-out infinite;
   --animate-pulse-slow: pulse-slow 8s ease-in-out infinite;
   --animate-typing: typing 3.5s steps(40, end) infinite;
+  --animate-scroll-up: scroll-up 30s linear infinite;
+  --animate-scroll-down: scroll-down 30s linear infinite;
   
   @keyframes float {
     0%, 100% { transform: translateY(0px); }
@@ -23,6 +32,14 @@
   @keyframes pulse-slow {
     0%, 100% { opacity: 0.15; }
     50% { opacity: 0.35; }
+  }
+  @keyframes scroll-up {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+  }
+  @keyframes scroll-down {
+    0% { transform: translateY(-50%); }
+    100% { transform: translateY(0); }
   }
 }
 
@@ -33,32 +50,28 @@ html {
 }
 
 body {
-  background-color: #030303;
-  color: #e2e8f0;
+  background-color: #ffffff;
+  color: #1f2937;
   font-family: var(--font-sans);
   overflow-x: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Light Mode Support */
-body.light-mode {
-  background-color: #f8fafc;
-  color: #1e293b;
-  --color-dark-bg: #f8fafc;
-  --color-dark-surface: #ffffff;
-  --color-dark-border: rgba(0, 0, 0, 0.08);
-}
-
-body.light-mode .glass-panel {
-  background: rgba(255, 255, 255, 0.75);
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
-}
-
-body.light-mode .glass-panel-hover:hover {
-  background: rgba(255, 255, 255, 0.9);
-  border-color: rgba(108, 99, 255, 0.3);
-  box-shadow: 0 10px 40px rgba(108, 99, 255, 0.08);
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -20;
+  background-image: url('/bg-grid.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: repeat;
+  opacity: 0.40;
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
 
 /* Background mesh gradients */
@@ -70,24 +83,19 @@ body.light-mode .glass-panel-hover:hover {
   bottom: 0;
   z-index: -10;
   background: 
-    radial-gradient(circle at 10% 20%, rgba(108, 99, 255, 0.06) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(0, 212, 255, 0.06) 0%, transparent 40%),
-    radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.04) 0%, transparent 50%);
+    radial-gradient(circle at 10% 20%, rgba(230, 230, 250, 0.8) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(216, 191, 216, 0.6) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(243, 232, 255, 0.5) 0%, transparent 50%);
   background-attachment: fixed;
-}
-
-body.light-mode .bg-mesh {
-  background: 
-    radial-gradient(circle at 10% 20%, rgba(108, 99, 255, 0.04) 0%, transparent 45%),
-    radial-gradient(circle at 90% 80%, rgba(0, 212, 255, 0.04) 0%, transparent 45%);
 }
 
 /* Glassmorphism panel styles */
 .glass-panel {
-  background: rgba(14, 14, 18, 0.6);
+  background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(230, 230, 250, 0.8);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
 }
 
 .glass-panel-hover {
@@ -95,50 +103,33 @@ body.light-mode .bg-mesh {
 }
 
 .glass-panel-hover:hover {
-  background: rgba(14, 14, 18, 0.85);
-  border-color: rgba(0, 212, 255, 0.25);
-  box-shadow: 0 12px 40px rgba(0, 212, 255, 0.08);
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(216, 191, 216, 0.8);
+  box-shadow: 0 12px 40px rgba(107, 70, 193, 0.08);
   transform: translateY(-4px);
 }
 
-body.light-mode .glass-panel-hover:hover {
-  transform: translateY(-4px);
-  border-color: rgba(108, 99, 255, 0.25);
-  box-shadow: 0 12px 40px rgba(108, 99, 255, 0.08);
-}
-
-/* Neon Glows */
+/* Glows */
 .glow-cyan {
-  text-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+  text-shadow: 0 0 15px rgba(216, 191, 216, 0.6);
 }
 .glow-purple {
-  text-shadow: 0 0 15px rgba(108, 99, 255, 0.5);
+  text-shadow: 0 0 15px rgba(216, 191, 216, 0.6);
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #030303;
-}
-body.light-mode ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f8fafc;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 5px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-}
-body.light-mode ::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.15);
+  background: #E6E6FA;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #6C63FF;
-  border-radius: 5px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
+  background: #D8BFD8;
 }
 
 /* Typography styles */
@@ -162,7 +153,7 @@ h1, h2, h3, h4, h5, h6 {
   .custom-cursor {
     width: 20px;
     height: 20px;
-    border: 2px solid var(--color-accent-cyan);
+    border: 2px solid var(--color-accent-lavender-text);
     border-radius: 50%;
     position: fixed;
     transform: translate(-50%, -50%);

@@ -1,52 +1,24 @@
-import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Terminal, Brain, Layers } from 'lucide-react';
-import heroImage from '../assets/hero_workspace.png';
 
-const TYPED_ROLES = [
-  'AI Engineer',
-  'Full Stack Developer',
-  'Machine Learning Enthusiast',
-  'Data Scientist',
+// Replace these placeholder URLs with your local images once you add them!
+// Example local path: '/hero-images/img1.jpg' (If placed inside the 'public/hero-images/' folder)
+const COLUMN_1_IMAGES = [
+  '/hero-images/img1.jpg',
+  '/hero-images/img2.jpg',
+  '/hero-images/img3.jpg',
+  '/hero-images/img4.jpg',
+  '/hero-images/img5.jpg',
+];
+
+const COLUMN_2_IMAGES = [
+  '/hero-images/img6.jpg',
+  '/hero-images/img7.jpg',
+  '/hero-images/img8.jpg',
+  '/hero-images/img9.jpg',
+  '/hero-images/img10.jpg',
 ];
 
 export default function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayedText, setDisplayedText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [typingSpeed, setTypingSpeed] = useState(100);
-
-  // Auto-typing effect
-  useEffect(() => {
-    let timer: any;
-    const currentFullRole = TYPED_ROLES[roleIndex];
-
-    if (isDeleting) {
-      // Deleting character
-      timer = setTimeout(() => {
-        setDisplayedText((prev) => prev.slice(0, -1));
-        setTypingSpeed(40); // Delete faster
-      }, typingSpeed);
-    } else {
-      // Typing character
-      timer = setTimeout(() => {
-        setDisplayedText((prev) => currentFullRole.slice(0, prev.length + 1));
-        setTypingSpeed(100);
-      }, typingSpeed);
-    }
-
-    // Handle role switches
-    if (!isDeleting && displayedText === currentFullRole) {
-      // Wait at the end of typing before deleting
-      timer = setTimeout(() => setIsDeleting(true), 2000);
-    } else if (isDeleting && displayedText === '') {
-      setIsDeleting(false);
-      setRoleIndex((prev) => (prev + 1) % TYPED_ROLES.length);
-    }
-
-    return () => clearTimeout(timer);
-  }, [displayedText, isDeleting, roleIndex, typingSpeed]);
-
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -55,121 +27,104 @@ export default function Hero() {
   return (
     <section 
       id="home" 
-      className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden"
+      className="relative min-h-screen flex items-center overflow-hidden"
     >
       {/* Background Mesh */}
       <div className="bg-mesh" />
 
-      {/* Background Grid Pattern Overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center z-10 py-12">
-        {/* Left Side Info */}
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="flex flex-col space-y-6 text-left"
-        >
-          {/* Welcome Tag */}
-          <div className="inline-flex items-center space-x-2 w-max px-3 py-1 rounded-full border border-accent-cyan/25 bg-accent-cyan/5 text-accent-cyan text-xs font-semibold tracking-wider uppercase font-mono">
-            <Brain size={12} className="animate-pulse" />
-            <span>AI-Driven Architecture</span>
-          </div>
-
-          <div className="space-y-3">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black font-heading leading-tight tracking-tight text-white dark:text-white">
-              Hi, I'm{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan via-blue-400 to-accent-purple glow-cyan">
-                Adhithiyan PV
-              </span>
-            </h1>
-            
-            {/* Animated Role Subheading */}
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold font-heading text-slate-200 min-h-[40px] flex items-center">
-              I build solutions in{' '}
-              <span className="text-accent-cyan ml-2 border-r-2 border-accent-cyan/80 pr-1 animate-[blink_0.8s_infinite] font-mono font-medium">
-                {displayedText}
-              </span>
-            </h2>
-          </div>
-
-          <p className="text-base sm:text-lg text-slate-400 dark:text-slate-400 max-w-xl font-light leading-relaxed">
-            Building intelligent applications, AI solutions, and modern web experiences. Specializing in Deep Learning, Computer Vision, and Full-Stack developments.
-          </p>
-
-          {/* Quick Technical Highlights */}
-          <div className="grid grid-cols-3 gap-4 py-4 max-w-md border-y border-slate-900/60 dark:border-slate-800/40">
-            <div className="flex items-center space-x-2">
-              <Terminal size={16} className="text-accent-cyan" />
-              <span className="text-xs font-mono text-slate-400">Python/React</span>
+      {/* Left Side Info (Aligned to container) */}
+      <div className="max-w-7xl mx-auto px-6 w-full flex relative z-10">
+        <div className="w-full lg:w-1/2 pr-0 lg:pr-12 pt-24 pb-12">
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+            className="flex flex-col space-y-6 text-left"
+          >
+            <div className="space-y-4">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black font-serif leading-tight tracking-tight text-slate-900">
+                Hi, I'm <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-lavender-text to-purple-600 font-heading">
+                  Adhithiyan PV
+                </span>
+              </h1>
             </div>
-            <div className="flex items-center space-x-2">
-              <Brain size={16} className="text-accent-purple" />
-              <span className="text-xs font-mono text-slate-400">Deep Learning</span>
+
+            <p className="text-base sm:text-lg md:text-xl text-slate-600 max-w-xl font-light leading-relaxed font-roboto">
+              I build intelligent solutions using Machine Learning, Data Science, and Cyber Security. I specialize in developing modern, real-life AI solutions with a strong focus on Cyber Security, Deep Learning, and Machine Learning concepts.
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap gap-4 pt-4">
+              <button
+                onClick={() => scrollToSection('projects')}
+                className="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-slate-900 text-white font-bold tracking-wider hover:bg-slate-800 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 cursor-pointer font-heading uppercase text-sm"
+              >
+                View Projects
+              </button>
+              
+              <button
+                onClick={() => scrollToSection('contact')}
+                className="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-white border border-slate-200 hover:border-accent-lavender-text hover:bg-slate-50 text-slate-700 transition-all shadow-sm hover:shadow-md hover:-translate-y-1 cursor-pointer font-heading uppercase text-sm"
+              >
+                Contact Me
+              </button>
             </div>
-            <div className="flex items-center space-x-2">
-              <Layers size={16} className="text-blue-500" />
-              <span className="text-xs font-mono text-slate-400">RAG Chatbots</span>
-            </div>
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-wrap gap-4 pt-2">
-            <button
-              onClick={() => scrollToSection('projects')}
-              className="inline-flex items-center space-x-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-accent-cyan to-accent-purple text-black font-bold tracking-wider hover:opacity-90 transition-all shadow-[0_0_20px_rgba(0,212,255,0.15)] hover:shadow-[0_0_25px_rgba(0,212,255,0.3)] hover:-translate-y-0.5 cursor-pointer font-heading uppercase text-xs"
-            >
-              <span>View Projects</span>
-              <ArrowRight size={14} />
-            </button>
-            
-            <button
-              onClick={() => scrollToSection('contact')}
-              className="px-6 py-3.5 rounded-xl border border-slate-800 hover:border-accent-cyan/30 bg-slate-950/40 hover:bg-slate-900/50 text-slate-300 hover:text-white transition-all hover:-translate-y-0.5 cursor-pointer font-heading uppercase text-xs"
-            >
-              Contact Me
-            </button>
-          </div>
-        </motion.div>
-
-        {/* Right Side Illustration */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
-          className="relative flex items-center justify-center"
-        >
-          {/* Neon circular glows in the background of image */}
-          <div className="absolute w-72 h-72 rounded-full bg-accent-cyan/10 blur-[80px] -top-10 -left-10 animate-pulse-slow" />
-          <div className="absolute w-72 h-72 rounded-full bg-accent-purple/10 blur-[80px] -bottom-10 -right-10 animate-pulse-slow" />
-
-          {/* Glass frame for image */}
-          <div className="relative p-3 rounded-3xl border border-white/5 bg-slate-900/10 backdrop-blur-md overflow-hidden max-w-full shadow-2xl animate-float">
-            <img 
-              src={heroImage} 
-              alt="Developer Workspace" 
-              className="rounded-2xl max-w-full h-auto object-cover border border-white/5 shadow-inner"
-            />
-            {/* Overlay Grid Line */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
 
-      {/* Scroll Down Indicator */}
-      <div 
-        onClick={() => scrollToSection('about')}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center cursor-pointer opacity-70 hover:opacity-100 transition-opacity max-sm:hidden"
-      >
-        <span className="text-[10px] tracking-widest text-slate-500 uppercase font-mono mb-2">Scroll Down</span>
-        <div className="w-5 h-8 rounded-full border border-slate-700 p-1">
-          <motion.div 
-            animate={{ y: [0, 12, 0] }}
-            transition={{ repeat: Infinity, duration: 1.5 }}
-            className="w-1.5 h-1.5 rounded-full bg-accent-cyan"
-          />
-        </div>
+      {/* Right Side Image Gallery Animation (Full Bleed Edge-to-Edge) */}
+      <div className="absolute top-0 right-0 bottom-0 w-full lg:w-1/2 z-0 hidden lg:flex gap-1 p-0 overflow-hidden bg-black/5">
+         
+         {/* Optional Top/Bottom Fade Gradients so it blends with nav */}
+         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#ffffff] to-transparent z-20 pointer-events-none" />
+         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#ffffff] to-transparent z-20 pointer-events-none" />
+
+         {/* Column 1: Scrolling Up */}
+         <div className="flex-1 overflow-hidden relative">
+           <motion.div 
+             className="flex flex-col gap-1 absolute w-full"
+             animate={{ y: ["0%", "-50%"] }}
+             transition={{ ease: "linear", duration: 35, repeat: Infinity }}
+           >
+             {/* Double the array for seamless infinite scrolling */}
+             {[...COLUMN_1_IMAGES, ...COLUMN_1_IMAGES].map((src, idx) => (
+               <div key={`col1-${idx}`} className="w-full h-64 md:h-[400px] overflow-hidden bg-slate-200">
+                 <img 
+                    src={src} 
+                    alt="Gallery" 
+                    className="w-full h-full object-cover" 
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=500';
+                    }}
+                  />
+               </div>
+             ))}
+           </motion.div>
+         </div>
+
+         {/* Column 2: Scrolling Down */}
+         <div className="flex-1 overflow-hidden relative">
+           <motion.div 
+             className="flex flex-col gap-1 absolute w-full"
+             animate={{ y: ["-50%", "0%"] }}
+             transition={{ ease: "linear", duration: 40, repeat: Infinity }}
+           >
+             {[...COLUMN_2_IMAGES, ...COLUMN_2_IMAGES].map((src, idx) => (
+               <div key={`col2-${idx}`} className="w-full h-64 md:h-[400px] overflow-hidden bg-slate-200">
+                 <img 
+                    src={src} 
+                    alt="Gallery" 
+                    className="w-full h-full object-cover" 
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=500';
+                    }}
+                  />
+               </div>
+             ))}
+           </motion.div>
+         </div>
       </div>
     </section>
   );
